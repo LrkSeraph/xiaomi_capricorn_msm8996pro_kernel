@@ -1,4 +1,6 @@
-obj-y				:= dma-mapping.o extable.o fault.o init.o \
+ccflags-remove	:= -O2
+ccflags-y		+= -Os
+obj-y			:= dma-mapping.o extable.o fault.o init.o \
 				   cache.o copypage.o flush.o \
 				   ioremap.o mmap.o pgd.o mmu.o \
 				   context.o proc.o pageattr.o

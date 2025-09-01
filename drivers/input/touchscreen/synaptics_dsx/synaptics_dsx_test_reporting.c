@@ -5925,7 +5925,7 @@ static ssize_t syna_selftest_read(struct file *file, char __user *buf, size_t co
 
 static ssize_t syna_selftest_write(struct file *file, const char __user *buf, size_t count, loff_t *pos)
 {
-	int retval;
+	int retval = 0;
 
 	if (!f54->data) {
 		retval = -EINVAL;

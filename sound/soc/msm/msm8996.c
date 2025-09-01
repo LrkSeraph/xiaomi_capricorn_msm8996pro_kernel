@@ -5001,8 +5001,8 @@ static const struct of_device_id msm8996_asoc_machine_of_match[]  = {
 static struct snd_soc_card *populate_snd_card_dailinks(struct device *dev)
 {
 	struct snd_soc_card *card = NULL;
-	struct snd_soc_dai_link *dailink;
-	int len_1, len_2, len_3, len_4, len_5;
+	struct snd_soc_dai_link *dailink = NULL;
+	int len_1 = 0, len_2 = 0, len_3 = 0, len_4 = 0, len_5 = 0;
 	const struct of_device_id *match;
 
 	match = of_match_node(msm8996_asoc_machine_of_match, dev->of_node);
@@ -5079,9 +5079,9 @@ static int msm_register_aux_dev(struct platform_device *pdev,
 		struct snd_soc_codec_conf *conf,
 		int number)
 {
-	struct snd_soc_aux_dev *aux_dev;
-	struct snd_soc_codec_conf *aux_conf;
-	int aux_num;
+	struct snd_soc_aux_dev *aux_dev = NULL;
+	struct snd_soc_codec_conf *aux_conf = NULL;
+	int aux_num = 0;
 
 	dev_dbg(&pdev->dev, "%s, register aux dev %d\n", __func__, number);
 	if ((auxdev == NULL) || (conf == NULL) || (number <= 0)) {
@@ -5129,15 +5129,15 @@ static int msm_register_aux_dev(struct platform_device *pdev,
 static int msm8996_init_wsa_dev(struct platform_device *pdev,
 				struct snd_soc_card *card)
 {
-	struct device_node *wsa_of_node;
-	u32 wsa_max_devs;
-	u32 wsa_dev_cnt;
+	struct device_node *wsa_of_node = NULL;
+	u32 wsa_max_devs = 0;
+	u32 wsa_dev_cnt = 0;
 	char *dev_name_str = NULL;
-	struct msm8996_wsa881x_dev_info *wsa881x_dev_info;
+	struct msm8996_wsa881x_dev_info *wsa881x_dev_info = NULL;
 	const char *wsa_auxdev_name_prefix[1];
 	int found = 0;
-	int i;
-	int ret;
+	int i = 0;
+	int ret = 0;
 
 	/* Get maximum WSA device count for this platform */
 	ret = of_property_read_u32(pdev->dev.of_node,

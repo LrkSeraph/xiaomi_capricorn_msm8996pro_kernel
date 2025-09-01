@@ -692,10 +692,10 @@ static int mdss_rotator_import_data(struct mdss_rot_mgr *mgr,
 static struct mdss_rot_hw_resource *mdss_rotator_hw_alloc(
 	struct mdss_rot_mgr *mgr, u32 pipe_id, u32 wb_id)
 {
-	struct mdss_rot_hw_resource *hw;
+	struct mdss_rot_hw_resource *hw = NULL;
 	struct mdss_data_type *mdata = mdss_mdp_get_mdata();
-	u32 pipe_ndx, offset = mdss_mdp_get_wb_ctl_support(mdata, true);
-	int ret;
+	u32 pipe_ndx = 0, offset = mdss_mdp_get_wb_ctl_support(mdata, true);
+	int ret = 0;
 
 	hw = devm_kzalloc(&mgr->pdev->dev, sizeof(struct mdss_rot_hw_resource),
 		GFP_KERNEL);

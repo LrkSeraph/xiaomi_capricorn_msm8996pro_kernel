@@ -933,10 +933,10 @@ static u32 mdss_mdp_calc_prefill_line_time(struct mdss_mdp_ctl *ctl,
 {
 	u32 prefill_us = 0;
 	u32 prefill_amortized = 0;
-	struct mdss_data_type *mdata;
-	struct mdss_mdp_mixer *mixer;
-	struct mdss_panel_info *pinfo;
-	u32 fps, v_total;
+	struct mdss_data_type *mdata = NULL;
+	struct mdss_mdp_mixer *mixer = NULL;
+	struct mdss_panel_info *pinfo = NULL;
+	u32 fps = 0, v_total = 0;
 
 	if (!ctl || !ctl->mdata)
 		return 0;

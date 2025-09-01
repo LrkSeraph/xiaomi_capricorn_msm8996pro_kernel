@@ -2921,9 +2921,9 @@ static int _cpr3_regulator_update_ctrl_state(struct cpr3_controller *ctrl)
 	struct cpr4_sdelta *sdelta;
 	bool valid = false;
 	bool thread_valid;
-	int i, j, rc, new_volt, vdd_volt, dynamic_floor_volt, last_corner_volt;
-	u32 reg_last_measurement = 0, sdelta_size;
-	int *sdelta_table, *boost_table;
+	int i, j, rc = 0, new_volt = 0, vdd_volt = 0, dynamic_floor_volt = 0, last_corner_volt = 0;
+	u32 reg_last_measurement = 0, sdelta_size = 0;
+	int *sdelta_table = NULL, *boost_table = NULL;
 
 	if (ctrl->ctrl_type == CPR_CTRL_TYPE_CPR4) {
 		rc = cpr3_ctrl_clear_cpr4_config(ctrl);
@@ -3322,13 +3322,13 @@ static int cmp_int(const void *a, const void *b)
 static int cpr3_regulator_measure_aging(struct cpr3_controller *ctrl,
 				struct cpr3_aging_sensor_info *aging_sensor)
 {
-	u32 mask, reg, result, quot_min, quot_max, sel_min, sel_max;
-	u32 quot_min_scaled, quot_max_scaled;
-	u32 gcnt, gcnt_ref, gcnt0_restore, gcnt1_restore, irq_restore;
-	u32 cont_dly_restore, up_down_dly_restore;
-	int quot_delta, quot_delta_scaled, quot_delta_scaled_sum;
-	int *quot_delta_results;
-	int rc, rc2, i, aging_measurement_count, filtered_count;
+	u32 mask = 0, reg = 0, result = 0, quot_min = 0, quot_max = 0, sel_min = 0, sel_max = 0;
+	u32 quot_min_scaled = 0, quot_max_scaled = 0;
+	u32 gcnt = 0, gcnt_ref = 0, gcnt0_restore = 0, gcnt1_restore = 0, irq_restore = 0;
+	u32 cont_dly_restore = 0, up_down_dly_restore = 0;
+	int quot_delta = 0, quot_delta_scaled = 0, quot_delta_scaled_sum = 0;
+	int *quot_delta_results = NULL;
+	int rc = 0, rc2 = 0, i = 0, aging_measurement_count = 0, filtered_count = 0;
 	bool is_aging_measurement;
 
 	quot_delta_results = kcalloc(CPR3_AGING_MEASUREMENT_ITERATIONS,
@@ -3678,13 +3678,13 @@ static void cpr3_regulator_set_aging_ref_adjustment(
  */
 static int cpr3_regulator_aging_adjust(struct cpr3_controller *ctrl)
 {
-	struct cpr3_regulator *vreg;
+	struct cpr3_regulator *vreg = NULL;
 	struct cpr3_corner restore_aging_corner;
-	struct cpr3_corner *corner;
-	int *restore_current_corner;
-	bool *restore_vreg_enabled;
-	int i, j, id, rc, rc2, vreg_count, aging_volt, max_aging_volt;
-	u32 reg;
+	struct cpr3_corner *corner = NULL;
+	int *restore_current_corner = NULL;
+	bool *restore_vreg_enabled = NULL;
+	int i, j, id = 0, rc = 0, rc2 = 0, vreg_count = 0, aging_volt = 0, max_aging_volt = 0;
+	u32 reg = 0;
 
 	if (!ctrl->aging_required || !ctrl->cpr_enabled
 	    || ctrl->aggr_corner.ceiling_volt == 0

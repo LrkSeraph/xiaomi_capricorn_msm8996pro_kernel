@@ -43,9 +43,9 @@ static int bhi_alloc_bhie_xfer(struct mhi_device_ctxt *mhi_dev_ctxt,
 	size_t seg_size = bhi_ctxt->firmware_info.segment_size;
 	/* We need one additional entry for Vector Table */
 	int segments = DIV_ROUND_UP(size, seg_size) + 1;
-	int i;
-	struct scatterlist *sg_list;
-	struct bhie_mem_info *bhie_mem_info, *info;
+	int i = 0;
+	struct scatterlist *sg_list = NULL;
+	struct bhie_mem_info *bhie_mem_info = NULL, *info = NULL;
 
 	mhi_log(mhi_dev_ctxt, MHI_MSG_INFO,
 		"Total size:%lu total_seg:%d seg_size:%lu\n",

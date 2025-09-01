@@ -3502,7 +3502,7 @@ static int arm_smmu_device_cfg_probe(struct arm_smmu_device *smmu)
 	}
 
 	if (id & ID0_SMS) {
-		u32 smr, sid, mask;
+		u32 smr = 0, sid = 0, mask = 0;
 
 		smmu->features |= ARM_SMMU_FEAT_STREAM_MATCH;
 		smmu->num_mapping_groups = (id >> ID0_NUMSMRG_SHIFT) &
@@ -3620,12 +3620,12 @@ MODULE_DEVICE_TABLE(of, arm_smmu_of_match);
 
 static int arm_smmu_device_dt_probe(struct platform_device *pdev)
 {
-	const struct of_device_id *of_id;
-	struct resource *res;
-	struct arm_smmu_device *smmu;
+	const struct of_device_id *of_id = NULL;
+	struct resource *res = NULL;
+	struct arm_smmu_device *smmu = NULL;
 	struct device *dev = &pdev->dev;
-	struct rb_node *node;
-	int num_irqs, i, err;
+	struct rb_node *node = NULL;
+	int num_irqs = 0, i = 0, err = 0;
 
 	smmu = devm_kzalloc(dev, sizeof(*smmu), GFP_KERNEL);
 	if (!smmu) {

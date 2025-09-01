@@ -639,8 +639,8 @@ out:
 static void zcache_store_page(int pool_id, struct cleancache_filekey key,
 		pgoff_t index, struct page *page)
 {
-	struct zcache_ra_handle *zhandle;
-	u8 *zpage, *src, *dst;
+	struct zcache_ra_handle *zhandle = NULL;
+	u8 *zpage = NULL, *src = NULL, *dst = NULL;
 	/* Address of zhandle + compressed data(zpage) */
 	unsigned long zaddr = 0;
 	unsigned int zlen = PAGE_SIZE;

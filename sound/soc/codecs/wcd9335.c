@@ -1012,7 +1012,7 @@ static void tasha_codec_apply_sido_voltage(
 {
 	u32 vout_d_val;
 	struct snd_soc_codec *codec = tasha->codec;
-	int ret;
+	int ret = 0;
 
 	if (!codec)
 		return;
@@ -1479,7 +1479,7 @@ static int tasha_micbias_control(struct snd_soc_codec *codec,
 static int tasha_mbhc_request_micbias(struct snd_soc_codec *codec,
 				      int micb_num, int req)
 {
-	int ret;
+	int ret = 0;
 
 	/*
 	 * If micbias is requested, make sure that there
@@ -4210,7 +4210,7 @@ static int tasha_codec_enable_lineout_pa(struct snd_soc_dapm_widget *w,
 					 int event)
 {
 	struct snd_soc_codec *codec = w->codec;
-	u16 lineout_vol_reg, lineout_mix_vol_reg;
+	u16 lineout_vol_reg = 0, lineout_mix_vol_reg = 0;
 	int ret = 0;
 
 	dev_dbg(codec->dev, "%s %s %d\n", __func__, w->name, event);
@@ -4322,9 +4322,9 @@ static void tasha_codec_hph_mode_gain_opt(struct snd_soc_codec *codec,
 					  u8 gain)
 {
 	struct tasha_priv *tasha = snd_soc_codec_get_drvdata(codec);
-	u8 hph_l_en, hph_r_en;
-	u8 l_val, r_val;
-	u8 hph_pa_status;
+	u8 hph_l_en = 0, hph_r_en = 0;
+	u8 l_val = 0, r_val = 0;
+	u8 hph_pa_status = 0;
 	bool is_hphl_pa, is_hphr_pa;
 
 	hph_pa_status = snd_soc_read(codec, WCD9335_ANA_HPH);
@@ -4452,7 +4452,7 @@ static int tasha_codec_hphr_dac_event(struct snd_soc_dapm_widget *w,
 	struct tasha_priv *tasha = snd_soc_codec_get_drvdata(codec);
 	struct wcd9xxx *wcd9xxx = dev_get_drvdata(codec->dev->parent);
 	int hph_mode = tasha->hph_mode;
-	u8 dem_inp;
+	u8 dem_inp = 0;
 	int ret = 0;
 
 	dev_dbg(codec->dev, "%s wname: %s event: %d hph_mode: %d\n", __func__,
@@ -4531,7 +4531,7 @@ static int tasha_codec_hphl_dac_event(struct snd_soc_dapm_widget *w,
 	struct tasha_priv *tasha = snd_soc_codec_get_drvdata(codec);
 	struct wcd9xxx *wcd9xxx = dev_get_drvdata(codec->dev->parent);
 	int hph_mode = tasha->hph_mode;
-	u8 dem_inp;
+	u8 dem_inp = 0;
 	int ret = 0;
 	uint32_t impedl, impedr;
 
@@ -4829,8 +4829,8 @@ static int tasha_codec_spk_boost_event(struct snd_soc_dapm_widget *w,
 				int event)
 {
 	struct snd_soc_codec *codec = w->codec;
-	u16 boost_path_ctl, boost_path_cfg1;
-	u16 reg, reg_mix;
+	u16 boost_path_ctl = 0, boost_path_cfg1 = 0;
+	u16 reg = 0, reg_mix= 0;
 
 	dev_dbg(codec->dev, "%s %s %d\n", __func__, w->name, event);
 
@@ -4865,7 +4865,7 @@ static int tasha_codec_spk_boost_event(struct snd_soc_dapm_widget *w,
 
 static u16 tasha_interp_get_primary_reg(u16 reg, u16 *ind)
 {
-	u16 prim_int_reg;
+	u16 prim_int_reg = 0;
 
 	switch (reg) {
 	case WCD9335_CDC_RX0_RX_PATH_CTL:
@@ -4922,7 +4922,7 @@ static void tasha_codec_hd2_control(struct snd_soc_codec *codec,
 				    u16 prim_int_reg, int event)
 {
 	struct tasha_priv *tasha = snd_soc_codec_get_drvdata(codec);
-	u16 hd2_scale_reg;
+	u16 hd2_scale_reg = 0;
 	u16 hd2_enable_reg = 0;
 
 	if (!TASHA_IS_2_0(tasha->wcd9xxx->version))
@@ -4955,8 +4955,8 @@ static int tasha_codec_enable_prim_interpolator(
 				u16 reg, int event)
 {
 	struct tasha_priv *tasha = snd_soc_codec_get_drvdata(codec);
-	u16 prim_int_reg;
-	u16 ind;
+	u16 prim_int_reg = 0;
+	u16 ind = 0;
 
 	prim_int_reg = tasha_interp_get_primary_reg(reg, &ind);
 
@@ -4997,12 +4997,12 @@ static int tasha_codec_enable_spline_src(struct snd_soc_codec *codec,
 					 int src_num,
 					 int event)
 {
-	u16 rx_path_cfg_reg;
-	u16 rx_path_ctl_reg;
-	u16 src_clk_reg;
-	u16 src_paired_reg;
-	int *src_users, count, spl_src;
-	struct tasha_priv *tasha;
+	u16 rx_path_cfg_reg = 0;
+	u16 rx_path_ctl_reg = 0;
+	u16 src_clk_reg = 0;
+	u16 src_paired_reg = 0;
+	int *src_users = NULL, count = 0, spl_src = 0;
+	struct tasha_priv *tasha = NULL;
 
 	tasha = snd_soc_codec_get_drvdata(codec);
 
@@ -5111,7 +5111,7 @@ static int tasha_codec_enable_spline_resampler(struct snd_soc_dapm_widget *w,
 {
 	struct snd_soc_codec *codec = w->codec;
 	int ret = 0;
-	u8 src_in;
+	u8 src_in = 0;
 
 	src_in = snd_soc_read(codec, WCD9335_CDC_RX_INP_MUX_SPLINE_SRC_CFG0);
 	if (!(src_in & 0xFF)) {
@@ -5154,8 +5154,8 @@ static int tasha_codec_enable_swr(struct snd_soc_dapm_widget *w,
 		struct snd_kcontrol *kcontrol, int event)
 {
 	struct snd_soc_codec *codec = w->codec;
-	struct tasha_priv *tasha;
-	int i, ch_cnt;
+	struct tasha_priv *tasha = NULL;
+	int i = 0, ch_cnt = 0;
 
 	tasha = snd_soc_codec_get_drvdata(codec);
 
@@ -5205,7 +5205,7 @@ static int tasha_codec_enable_mix_path(struct snd_soc_dapm_widget *w,
 {
 	struct snd_soc_codec *codec = w->codec;
 	struct tasha_priv *tasha = snd_soc_codec_get_drvdata(codec);
-	u16 gain_reg;
+	u16 gain_reg = 0;
 	int offset_val = 0;
 	int val = 0;
 
@@ -5352,7 +5352,7 @@ static int tasha_codec_get_native_fifo_sync_mask(struct snd_soc_codec *codec,
 						 int interp_n)
 {
 	int mask = 0;
-	u16 reg;
+	u16 reg = 0;
 	u8 val1, val2, inp0 = 0;
 	u8 inp1 = 0, inp2 = 0;
 
@@ -5385,8 +5385,8 @@ static int tasha_enable_bridge_supply(struct snd_soc_dapm_widget *w,
 {
 	struct snd_soc_codec *codec = w->codec;
 	struct tasha_priv *tasha = snd_soc_codec_get_drvdata(codec);
-	unsigned int rx_master_mode_enable;
-	unsigned int tx_master_mode_enable;
+	unsigned int rx_master_mode_enable = 0;
+	unsigned int tx_master_mode_enable = 0;
 
 	dev_dbg(codec->dev, "%s: event: %d, shift:%d\n", __func__, event,
 		w->shift);
@@ -5424,10 +5424,10 @@ static int tasha_enable_bridge_supply(struct snd_soc_dapm_widget *w,
 static int tasha_enable_native_supply(struct snd_soc_dapm_widget *w,
 				      struct snd_kcontrol *kcontrol, int event)
 {
-	int mask;
+	int mask = 0;
 	struct snd_soc_codec *codec = w->codec;
 	struct tasha_priv *tasha = snd_soc_codec_get_drvdata(codec);
-	u16 interp_reg;
+	u16 interp_reg = 0;
 
 	dev_dbg(codec->dev, "%s: event: %d, shift:%d\n", __func__, event,
 		w->shift);
@@ -5466,9 +5466,9 @@ static int tasha_codec_enable_interpolator(struct snd_soc_dapm_widget *w,
 {
 	struct snd_soc_codec *codec = w->codec;
 	struct tasha_priv *tasha = snd_soc_codec_get_drvdata(codec);
-	u16 gain_reg;
-	u16 reg;
-	int val;
+	u16 gain_reg = 0;
+	u16 reg = 0;
+	int val = 0;
 	int offset_val = 0;
 
 	dev_dbg(codec->dev, "%s %d %s\n", __func__, event, w->name);
@@ -5668,8 +5668,8 @@ out:
 static int tasha_codec_find_amic_input(struct snd_soc_codec *codec,
 				       int adc_mux_n)
 {
-	u16 mask, shift, adc_mux_in_reg;
-	u16 amic_mux_sel_reg;
+	u16 mask = 0, shift = 0, adc_mux_in_reg = 0;
+	u16 amic_mux_sel_reg = 0;
 	bool is_amic;
 
 	if (adc_mux_n < 0 || adc_mux_n > WCD9335_MAX_VALID_ADC_MUX ||
@@ -5703,7 +5703,7 @@ static void tasha_codec_set_tx_hold(struct snd_soc_codec *codec,
 				    u16 amic_reg, bool set)
 {
 	u8 mask = 0x20;
-	u8 val;
+	u8 val = 0;
 
 	if (amic_reg == WCD9335_ANA_AMIC1 ||
 	    amic_reg == WCD9335_ANA_AMIC3 ||
@@ -5738,7 +5738,7 @@ static int tasha_codec_tx_adc_cfg(struct snd_soc_dapm_widget *w,
 	int adc_mux_n = w->shift;
 	struct snd_soc_codec *codec = w->codec;
 	struct tasha_priv *tasha = snd_soc_codec_get_drvdata(codec);
-	int amic_n;
+	int amic_n = 0;
 
 	dev_dbg(codec->dev, "%s: event: %d\n", __func__, event);
 
@@ -5797,13 +5797,13 @@ static u16 tasha_codec_get_amic_pwlvl_reg(struct snd_soc_codec *codec, int amic)
 
 static void tasha_tx_hpf_corner_freq_callback(struct work_struct *work)
 {
-	struct delayed_work *hpf_delayed_work;
-	struct hpf_work *hpf_work;
-	struct tasha_priv *tasha;
-	struct snd_soc_codec *codec;
-	u16 dec_cfg_reg, amic_reg;
-	u8 hpf_cut_off_freq;
-	int amic_n;
+	struct delayed_work *hpf_delayed_work = NULL;
+	struct hpf_work *hpf_work = NULL;
+	struct tasha_priv *tasha = NULL;
+	struct snd_soc_codec *codec = NULL;
+	u16 dec_cfg_reg = 0, amic_reg = 0;
+	u8 hpf_cut_off_freq = 0;
+	int amic_n = 0;
 
 	hpf_delayed_work = to_delayed_work(work);
 	hpf_work = container_of(hpf_delayed_work, struct hpf_work, dwork);
@@ -5852,15 +5852,15 @@ static int tasha_codec_enable_dec(struct snd_soc_dapm_widget *w,
 	struct snd_kcontrol *kcontrol, int event)
 {
 	struct snd_soc_codec *codec = w->codec;
-	unsigned int decimator;
+	unsigned int decimator = 0;
 	char *dec_adc_mux_name = NULL;
 	char *widget_name = NULL;
-	char *wname;
-	int ret = 0, amic_n;
-	u16 tx_vol_ctl_reg, pwr_level_reg = 0, dec_cfg_reg, hpf_gate_reg;
-	u16 tx_gain_ctl_reg;
-	char *dec;
-	u8 hpf_cut_off_freq;
+	char *wname = NULL;
+	int ret = 0, amic_n = 0;
+	u16 tx_vol_ctl_reg = 0, pwr_level_reg = 0, dec_cfg_reg = 0, hpf_gate_reg = 0;
+	u16 tx_gain_ctl_reg = 0;
+	char *dec = NULL;
+	u8 hpf_cut_off_freq = 0;
 	struct tasha_priv *tasha = snd_soc_codec_get_drvdata(codec);
 	struct wcd9xxx_pdata *pdata = dev_get_platdata(codec->dev->parent);
 
@@ -6004,11 +6004,11 @@ out:
 static u32 tasha_get_dmic_sample_rate(struct snd_soc_codec *codec,
 				unsigned int dmic, struct wcd9xxx_pdata *pdata)
 {
-	u8 tx_stream_fs;
+	u8 tx_stream_fs = 0;
 	u8 adc_mux_index = 0, adc_mux_sel = 0;
 	bool dec_found = false;
-	u16 adc_mux_ctl_reg, tx_fs_reg;
-	u32 dmic_fs;
+	u16 adc_mux_ctl_reg = 0, tx_fs_reg = 0;
+	u32 dmic_fs = 0;
 
 	while (dec_found == 0 && adc_mux_index < WCD9335_MAX_VALID_ADC_MUX) {
 		if (adc_mux_index < 4) {
@@ -6064,8 +6064,8 @@ static u32 tasha_get_dmic_sample_rate(struct snd_soc_codec *codec,
 static u8 tasha_get_dmic_clk_val(struct snd_soc_codec *codec,
 				 u32 mclk_rate, u32 dmic_clk_rate)
 {
-	u32 div_factor;
-	u8 dmic_ctl_val;
+	u32 div_factor = 0;
+	u8 dmic_ctl_val = 0;
 
 	dev_dbg(codec->dev,
 		"%s: mclk_rate = %d, dmic_sample_rate = %d\n",
@@ -6145,7 +6145,7 @@ static int tasha_codec_enable_dmic(struct snd_soc_dapm_widget *w,
 	u8 dmic_rate_val, dmic_rate_shift = 1;
 	unsigned int dmic;
 	u32 dmic_sample_rate;
-	int ret;
+	int ret = 0;
 	char *wname;
 
 	wname = strpbrk(w->name, "012345");
@@ -6317,7 +6317,7 @@ static int tasha_codec_force_enable_micbias(struct snd_soc_dapm_widget *w,
 					    struct snd_kcontrol *kcontrol,
 					    int event)
 {
-	int ret;
+	int ret = 0;
 	struct snd_soc_codec *codec = w->codec;
 	struct tasha_priv *tasha = snd_soc_codec_get_drvdata(codec);
 
@@ -8581,7 +8581,7 @@ static int tasha_codec_vbat_enable_event(struct snd_soc_dapm_widget *w,
 	int ret = 0;
 	struct snd_soc_codec *codec = w->codec;
 	struct tasha_priv *tasha = snd_soc_codec_get_drvdata(codec);
-	u16 vbat_path_ctl, vbat_cfg, vbat_path_cfg;
+	u16 vbat_path_ctl = 0, vbat_cfg = 0, vbat_path_cfg = 0;
 
 	vbat_path_ctl = WCD9335_CDC_VBAT_VBAT_PATH_CTL;
 	vbat_cfg = WCD9335_CDC_VBAT_VBAT_CFG;
@@ -8942,8 +8942,8 @@ static int tasha_int_dem_inp_mux_put(struct snd_kcontrol *kcontrol,
 	struct snd_soc_dapm_widget *widget = wlist->widgets[0];
 	struct snd_soc_codec *codec = widget->codec;
 	struct soc_enum *e = (struct soc_enum *)kcontrol->private_value;
-	unsigned int val;
-	unsigned short look_ahead_dly_reg;
+	unsigned int val = 0;
+	unsigned short look_ahead_dly_reg = 0;
 
 	val = ucontrol->value.enumerated.item[0];
 	if (val >= e->items)
@@ -11520,11 +11520,11 @@ static int tasha_set_decimator_rate(struct snd_soc_dai *dai,
 				    u8 tx_fs_rate_reg_val, u32 sample_rate)
 {
 	struct snd_soc_codec *codec = dai->codec;
-	struct wcd9xxx_ch *ch;
+	struct wcd9xxx_ch *ch = NULL;
 	struct tasha_priv *tasha = snd_soc_codec_get_drvdata(codec);
-	u32 tx_port;
-	u8 shift, shift_val, tx_mux_sel;
-	u16 tx_port_reg, tx_fs_reg;
+	u32 tx_port = 0;
+	u8 shift = 0, shift_val = 0, tx_mux_sel = 0;
+	u16 tx_port_reg = 0, tx_fs_reg = 0;
 
 	list_for_each_entry(ch, &tasha->dai[dai->id].wcd9xxx_ch_list, list) {
 		int decimator = -1;
@@ -11765,7 +11765,7 @@ static int tasha_hw_params(struct snd_pcm_substream *substream,
 			   struct snd_soc_dai *dai)
 {
 	struct tasha_priv *tasha = snd_soc_codec_get_drvdata(dai->codec);
-	int ret;
+	int ret = 0;
 	int tx_fs_rate = -EINVAL;
 	int rx_fs_rate = -EINVAL;
 	int i2s_bit_mode;
@@ -12447,7 +12447,7 @@ err:
 static int __tasha_cdc_mclk_enable(struct tasha_priv *tasha,
 				   bool enable)
 {
-	int ret;
+	int ret = 0;
 
 	WCD9XXX_V2_BG_CLK_LOCK(tasha->resmgr);
 	ret = __tasha_cdc_mclk_enable_locked(tasha, enable);
@@ -12506,10 +12506,10 @@ static ssize_t tasha_codec_version_read(struct snd_info_entry *entry,
 			       void *file_private_data, struct file *file,
 			       char __user *buf, size_t count, loff_t pos)
 {
-	struct tasha_priv *tasha;
-	struct wcd9xxx *wcd9xxx;
+	struct tasha_priv *tasha = NULL;
+	struct wcd9xxx *wcd9xxx = NULL;
 	char buffer[TASHA_VERSION_ENTRY_SIZE];
-	int len;
+	int len = 0;
 
 	tasha = (struct tasha_priv *) entry->private_data;
 	if (!tasha) {
@@ -13476,8 +13476,8 @@ static void tasha_cdc_change_cpe_clk(void *data,
 		u32 clk_freq)
 {
 	struct snd_soc_codec *codec = data;
-	struct tasha_priv *tasha;
-	u32 cpe_clk_khz, req_freq;
+	struct tasha_priv *tasha = NULL;
+	u32 cpe_clk_khz = 0, req_freq = 0;
 
 	if (!codec) {
 		pr_err("%s: Invalid codec handle\n",
@@ -14182,7 +14182,7 @@ static int tasha_swrm_write(void *handle, int reg, int val)
 	unsigned short swr_wr_addr_base;
 	unsigned short swr_wr_data_base;
 	struct wcd9xxx_reg_val bulk_reg[2];
-	int ret;
+	int ret = 0;
 
 	if (!handle) {
 		pr_err("%s: NULL handle\n", __func__);

@@ -3914,7 +3914,7 @@ retry :
 
 static int fts_chip_powercycle(struct fts_ts_info *info)
 {
-		int error;
+		int error = 0;
 		int i;
 
 		if (info->bus_reg) {

@@ -509,8 +509,8 @@ static int __exit mhi_plat_remove(struct platform_device *pdev)
 
 static int __init mhi_init(void)
 {
-	int r;
-	struct mhi_device_driver *mhi_dev_drv;
+	int r = 0;
+	struct mhi_device_driver *mhi_dev_drv = NULL;
 
 	mhi_dev_drv = kmalloc(sizeof(*mhi_dev_drv), GFP_KERNEL);
 	if (mhi_dev_drv == NULL)

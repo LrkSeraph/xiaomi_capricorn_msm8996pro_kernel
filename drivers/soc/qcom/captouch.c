@@ -119,7 +119,7 @@ static long captouch_ioctl(struct file *file, unsigned cmd, unsigned long arg)
 {
 	int rc = 0;
 	void __user *priv_arg = (void __user *)arg;
-	struct captouch_drvdata *drvdata;
+	struct captouch_drvdata *drvdata = NULL;
 
 	if (IS_ERR(priv_arg)) {
 		dev_err(drvdata->dev, "%s: invalid user space pointer %lu\n",

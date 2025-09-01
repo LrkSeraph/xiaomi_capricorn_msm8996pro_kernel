@@ -1506,9 +1506,9 @@ static int cpr3_hmss_init_regulator(struct cpr3_regulator *vreg)
 static int cpr3_hmss_init_aging(struct cpr3_controller *ctrl)
 {
 	struct cpr3_msm8996_hmss_fuses *fuse = NULL;
-	struct cpr3_regulator *vreg;
-	u32 aging_ro_scale;
-	int i, j, rc;
+	struct cpr3_regulator *vreg = NULL;
+	u32 aging_ro_scale = 0;
+	int i = 0, j = 0, rc = 0;
 
 	for (i = 0; i < ctrl->thread_count; i++) {
 		for (j = 0; j < ctrl->thread[i].vreg_count; j++) {

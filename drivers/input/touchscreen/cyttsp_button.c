@@ -1206,7 +1206,7 @@ static int cyttsp_button_pinctrl_select(struct cyttsp_button_data *data,
 
 static int cyttsp_initialize_regulator(struct cyttsp_button_data *data)
 {
-	int ret;
+	int ret = 0;
 	struct i2c_client *client = data->client;
 
 	data->regulator_vdd = devm_regulator_get(&client->dev, "vdd");

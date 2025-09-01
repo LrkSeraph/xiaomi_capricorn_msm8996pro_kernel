@@ -2020,9 +2020,9 @@ static struct glink_core_xprt_ctx *find_open_transport(const char *edge,
 						       bool initial_xprt,
 						       uint16_t *best_id)
 {
-	struct glink_core_xprt_ctx *xprt;
-	struct glink_core_xprt_ctx *best_xprt;
-	struct glink_core_xprt_ctx *ret;
+	struct glink_core_xprt_ctx *xprt = NULL;
+	struct glink_core_xprt_ctx *best_xprt = NULL;
+	struct glink_core_xprt_ctx *ret = NULL;
 	bool first = true;
 
 	ret = (struct glink_core_xprt_ctx *)ERR_PTR(-ENODEV);
@@ -5510,13 +5510,13 @@ static int glink_scheduler_tx(struct channel_ctx *ctx,
 **/
 static void tx_func(struct kthread_work *work)
 {
-	struct channel_ctx *ch_ptr;
-	uint32_t prio;
-	uint32_t tx_ready_head_prio;
-	int ret;
+	struct channel_ctx *ch_ptr = NULL;
+	uint32_t prio = 0;
+	uint32_t tx_ready_head_prio = 0;
+	int ret = 0;
 	struct channel_ctx *tx_ready_head = NULL;
 	bool transmitted_successfully = true;
-	unsigned long flags;
+	unsigned long flags = 0;
 	struct glink_core_xprt_ctx *xprt_ptr = container_of(work,
 			struct glink_core_xprt_ctx, tx_kwork);
 

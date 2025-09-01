@@ -675,9 +675,9 @@ static void cpu_clk_8996_post_set_rate(struct clk *c, unsigned long start_rate)
 static int cpu_clk_8996_set_rate(struct clk *c, unsigned long rate)
 {
 	struct cpu_clk_8996 *cpuclk = to_cpu_clk_8996(c);
-	int ret, err_ret;
-	unsigned long alt_pll_prev_rate;
-	unsigned long alt_pll_rate;
+	int ret = 0, err_ret = 0;
+	unsigned long alt_pll_prev_rate = 0;
+	unsigned long alt_pll_rate = 0;
 	unsigned long n_alt_freqs = cpuclk->n_alt_pll_freqs;
 	bool on_acd_leg = rate > MAX_PLL_MAIN_FREQ;
 	bool decrease_freq = rate < c->rate;

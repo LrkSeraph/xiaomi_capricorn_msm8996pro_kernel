@@ -3674,7 +3674,7 @@ failed:
 struct ft5x46_data *ft5x46_probe(struct device *dev,
 				const struct ft5x46_bus_ops *bops)
 {
-	int error;
+	int error = 0;
 	struct ft5x46_data *ft5x46;
 	struct ft5x46_ts_platform_data *pdata;
 

@@ -595,10 +595,10 @@ static int alpha_pll_set_rate(struct clk *c, unsigned long rate)
 {
 	struct alpha_pll_clk *pll = to_alpha_pll_clk(c);
 	struct alpha_pll_masks *masks = pll->masks;
-	unsigned long flags, freq_hz;
-	u32 regval, l_val;
-	int vco_val;
-	u64 a_val;
+	unsigned long flags = 0, freq_hz = 0;
+	u32 regval = 0, l_val = 0;
+	int vco_val = 0;
+	u64 a_val = 0;
 
 	freq_hz = round_rate_up(pll, rate, &l_val, &a_val);
 	if (freq_hz != rate) {

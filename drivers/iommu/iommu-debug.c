@@ -1477,12 +1477,12 @@ static ssize_t iommu_debug_unmap_write(struct file *file,
 				       const char __user *ubuf,
 				       size_t count, loff_t *offset)
 {
-	ssize_t retval;
+	ssize_t retval = 0;
 	char *comma1;
 	char buf[100];
-	dma_addr_t iova;
-	size_t size;
-	size_t unmapped;
+	dma_addr_t iova = 0;
+	size_t size = 0;
+	size_t unmapped = 0;
 	struct iommu_debug_device *ddev = file->private_data;
 
 	if (count >= 100) {
